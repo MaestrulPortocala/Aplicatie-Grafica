@@ -99,7 +99,6 @@ class Scene3D:
         self.faces.append(face)
     
     def build_tree_structure(self):
-        """Construieste automat structura arborescent din muchii"""
         if len(self.points) < 2:
             return
         
@@ -138,7 +137,6 @@ class Scene3D:
             self.show_message("Arbore construit", msg, "info")
     
     def get_tree_depth(self, root, adjacency):
-        """Calculeaza adancimea arborelui"""
         def depth_dfs(node, parent, current_depth):
             max_depth = current_depth
             for neighbor in adjacency[node]:
@@ -149,7 +147,6 @@ class Scene3D:
         return depth_dfs(root, -1, 0)
     
     def generate_surfaces(self):
-        """Genereaza automat suprafete din muchii existente"""
         if len(self.edges) < 3:
             self.show_message("Insuficiente muchii", 
                 "Trebuie sa existe cel putin 3 muchii pentru a genera suprafete!", 
@@ -201,7 +198,6 @@ class Scene3D:
         self.show_message("Generare suprafete", msg, "info")
     
     def generate_face_color(self, index):
-        """Genereaza culori diverse pentru fete"""
         colors = [
             (0.8, 0.3, 0.3), (0.3, 0.8, 0.3), (0.3, 0.3, 0.8),
             (0.8, 0.8, 0.3), (0.8, 0.3, 0.8), (0.3, 0.8, 0.8),
@@ -210,7 +206,6 @@ class Scene3D:
         return colors[index % len(colors)]
     
     def generate_convex_hull(self):
-        """Genereaza convex hull (suprafata convexa exterioara)"""
         if len(self.points) < 4:
             self.show_message("Insuficiente puncte", 
                 "Trebuie sa existe cel putin 4 puncte pentru convex hull!", 
@@ -240,7 +235,6 @@ class Scene3D:
                 "error")
     
     def triangulate_faces(self):
-        """Trianguleaza toate fetele (desparte poligoanele in triunghiuri)"""
         if not self.faces:
             self.show_message("Fara fete", "Nu exista fete de triangulat!", "warning")
             return
@@ -263,7 +257,6 @@ class Scene3D:
         self.show_message("Triangulare", msg, "info")
     
     def auto_connect_tree(self):
-        """Conecteaza automat punctele intr-o structura de tip arbore (brad)"""
         if len(self.points) < 2:
             return
         
@@ -591,7 +584,6 @@ class Scene3D:
         glEnd()
     
     def render_light_indicator(self):
-        """Randează un indicator pentru poziția luminii"""
         glDisable(GL_LIGHTING)
         glPointSize(15.0)
         glBegin(GL_POINTS)
@@ -684,7 +676,6 @@ class Application:
                     self.handle_keypress(event.key)
     
     def get_clicked_point(self, mouse_pos):
-        """Detecteaza daca un punct a fost dat click"""
         modelview = glGetDoublev(GL_MODELVIEW_MATRIX)
         projection = glGetDoublev(GL_PROJECTION_MATRIX)
         viewport = glGetIntegerv(GL_VIEWPORT)
